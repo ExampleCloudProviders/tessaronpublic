@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order validation and rules | Tessaron</title>
+<meta name="description" content="Dry-run an order before placing it, and the commercial rules the API enforces.">
+<meta property="og:title" content="Order validation and rules | Tessaron">
+<meta property="og:description" content="Dry-run an order before placing it, and the commercial rules the API enforces.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#c2410c;--accent:#38bdf8;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#9a3412;--font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/cam.html">Tessaron 2026.2 is here: 5-axis simultaneous machining and 40% faster assemblies <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Tessaron home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Tessaron Licensing API for Resellers</a></p><h1>Order validation and rules</h1><p class="lead-dark">Dry-run an order before placing it, and the commercial rules the API enforces.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Licensing API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html">Catalog and pricing</a><a href="customers.html">End customers</a><a href="orders.html">Orders and licence delivery</a><a href="upgrades-trials.html">Upgrades and trials</a><a href="maintenance.html">Maintenance plans</a><a href="licences.html">Licences and activations</a><a href="validation.html" class="active">Order validation and rules</a><a href="webhooks.html">Webhooks</a><a href="invoices.html">Invoices</a><a class="docs-md" href="tessaron-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Send <code>POST /orders</code>, <code>POST /trials/{id}/convert</code>, <code>POST /licences/{id}/seats</code> or <code>POST /licences/{id}/upgrade</code> with <code>&quot;dry_run&quot;: true</code> to check it without placing it. The response lists every violation and warning and, if the order is valid, the charges it would create. Returns can be checked with <code>POST /orders/{id}/return</code> and <code>&quot;dry_run&quot;: true</code>.</p>
+<div class="endpoint" id="post-orders">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/orders</code></div>
+<h4>Validate an order (dry run)</h4>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;customer_id&quot;: &quot;cus_8HD2LQ&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;sku&quot;: &quot;TS-CAD-STD&quot;,
+      &quot;quantity&quot;: 60
+    },
+    {
+      &quot;sku&quot;: &quot;TS-CAM&quot;,
+      &quot;quantity&quot;: 5
+    }
+  ],
+  &quot;dry_run&quot;: true
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;valid&quot;: false,
+  &quot;violations&quot;: [
+    {
+      &quot;code&quot;: &quot;cam_requires_professional&quot;,
+      &quot;field&quot;: &quot;items[1].sku&quot;,
+      &quot;message&quot;: &quot;Tessaron CAM requires a Tessaron CAD Professional seat for every CAM seat; the customer has 0.&quot;
+    }
+  ],
+  &quot;warnings&quot;: [
+    {
+      &quot;code&quot;: &quot;approval_required&quot;,
+      &quot;message&quot;: &quot;Orders above 50 seats are fulfilled after approval by Tessaron.&quot;
+    }
+  ]
+}</code></pre>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Applies to</th><th>Result</th></tr></thead><tbody><tr><td>Maximum 50 seats per order without approval</td><td><code>POST /orders</code>, <code>POST /licences/{id}/seats</code></td><td>Warning <code>approval_required</code>; the order waits in <code>pending_approval</code></td></tr><tr><td>CAM seats at most the customer&#x27;s CAD Professional seats (including the same order)</td><td><code>TS-CAM</code></td><td><code>cam_requires_professional</code></td></tr><tr><td>Returns only within 30 days of fulfilment</td><td><code>POST /orders/{id}/return</code></td><td><code>return_window_closed</code></td></tr><tr><td>Returns only if no key of the order is activated</td><td><code>POST /orders/{id}/return</code></td><td><code>licence_activated</code></td></tr><tr><td>One trial per company, up to 3 seats</td><td><code>POST /trials</code></td><td><code>trial_already_used</code>, <code>trial_seats_exceeded</code></td></tr><tr><td>Trial conversion before expiry</td><td><code>POST /trials/{id}/convert</code></td><td><code>trial_expired</code></td></tr><tr><td>Upgrades only from Standard to Professional</td><td><code>POST /licences/{id}/upgrade</code></td><td><code>upgrade_not_available</code></td></tr><tr><td>Maintenance within 60 days of fulfilment, or reinstatement</td><td><code>POST /maintenance-plans</code></td><td><code>maintenance_window_closed</code></td></tr><tr><td>Customer must pass export screening</td><td>Every order and trial</td><td><code>customer_screening_pending</code>, <code>export_restricted</code></td></tr><tr><td>Up to 6 seat moves per 12 months</td><td>Deactivation and transfer</td><td><code>move_limit_reached</code></td></tr></tbody></table></div><nav class="docs-pager"><a href="licences.html">← Licences and activations</a><a href="webhooks.html">Webhooks →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a><p>Desktop 3D CAD and CAM for manufacturing, engineered in Stuttgart and sold by authorised resellers in 48 countries.</p>
+<p class="small">Tessaron Software GmbH<br>Hafenbogen 18, 70173 Stuttgart, Germany</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cad.html">Tessaron CAD</a></li><li><a href="../products/cam.html">Tessaron CAM</a></li><li><a href="../products/maintenance.html">Tessaron Maintenance and Support</a></li><li><a href="../products/trial.html">Tessaron 30-day trial</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Licensing API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Tessaron Software GmbH. All rights reserved.</span><span>tessaron.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

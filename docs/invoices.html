@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices | Tessaron</title>
+<meta name="description" content="One-time licence invoices, annual maintenance invoices and credit notes.">
+<meta property="og:title" content="Invoices | Tessaron">
+<meta property="og:description" content="One-time licence invoices, annual maintenance invoices and credit notes.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#c2410c;--accent:#38bdf8;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#9a3412;--font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/cam.html">Tessaron 2026.2 is here: 5-axis simultaneous machining and 40% faster assemblies <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Tessaron home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Tessaron Licensing API for Resellers</a></p><h1>Invoices</h1><p class="lead-dark">One-time licence invoices, annual maintenance invoices and credit notes.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Licensing API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html">Catalog and pricing</a><a href="customers.html">End customers</a><a href="orders.html">Orders and licence delivery</a><a href="upgrades-trials.html">Upgrades and trials</a><a href="maintenance.html">Maintenance plans</a><a href="licences.html">Licences and activations</a><a href="validation.html">Order validation and rules</a><a href="webhooks.html">Webhooks</a><a href="invoices.html" class="active">Invoices</a><a class="docs-md" href="tessaron-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Tessaron has no usage charges. Each fulfilled order is invoiced on the day of fulfilment for its one-time licence fees and any maintenance bought with it. Maintenance renewals are invoiced on the renewal date. Returns produce a credit note. Amounts are your partner cost; MSRP is shown for reference.</p>
+<div class="endpoint" id="get-invoices">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/invoices</code></div>
+<h4>List invoices and credit notes</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>from</td><td>query</td><td>date</td><td>no</td><td>Issue date from</td></tr><tr><td>to</td><td>query</td><td>date</td><td>no</td><td>Issue date to</td></tr><tr><td>customer_id</td><td>query</td><td>string</td><td>no</td><td>Documents of one customer</td></tr><tr><td>type</td><td>query</td><td>string</td><td>no</td><td><code>invoice</code> or <code>credit_note</code></td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="get-invoices-id">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/invoices/{id}</code></div>
+<h4>Get an invoice</h4>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;inv_26110231&quot;,
+  &quot;type&quot;: &quot;invoice&quot;,
+  &quot;issued_at&quot;: &quot;2026-11-02&quot;,
+  &quot;due_date&quot;: &quot;2026-12-02&quot;,
+  &quot;order_id&quot;: &quot;ord_4QX71&quot;,
+  &quot;customer_id&quot;: &quot;cus_8HD2LQ&quot;,
+  &quot;purchase_order&quot;: &quot;PO-2026-1187&quot;,
+  &quot;currency&quot;: &quot;EUR&quot;,
+  &quot;lines&quot;: [
+    {
+      &quot;sku&quot;: &quot;TS-CAD-PRO&quot;,
+      &quot;description&quot;: &quot;Tessaron CAD Professional, perpetual licence&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;unit_price&quot;: 4515.0,
+      &quot;msrp&quot;: 6450.0,
+      &quot;amount&quot;: 9030.0
+    },
+    {
+      &quot;sku&quot;: &quot;TS-CAM&quot;,
+      &quot;description&quot;: &quot;Tessaron CAM, perpetual licence&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;unit_price&quot;: 2940.0,
+      &quot;msrp&quot;: 4200.0,
+      &quot;amount&quot;: 2940.0
+    },
+    {
+      &quot;sku&quot;: &quot;TS-MNT-PRO&quot;,
+      &quot;description&quot;: &quot;Maintenance and Support, 2026-11-02 to 2027-11-01&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;unit_price&quot;: 903.0,
+      &quot;msrp&quot;: 1290.0,
+      &quot;amount&quot;: 1806.0
+    },
+    {
+      &quot;sku&quot;: &quot;TS-MNT-CAM&quot;,
+      &quot;description&quot;: &quot;Maintenance and Support, 2026-11-02 to 2027-11-01&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;unit_price&quot;: 588.0,
+      &quot;msrp&quot;: 840.0,
+      &quot;amount&quot;: 588.0
+    }
+  ],
+  &quot;net&quot;: 14364.0,
+  &quot;vat&quot;: 0.0,
+  &quot;total&quot;: 14364.0,
+  &quot;pdf_url&quot;: &quot;https://partners.tessaron.example/invoices/inv_26110231.pdf&quot;
+}</code></pre>
+</div>
+<p>Questions about invoices: reseller-billing@tessaron.example. Questions about the API and sandbox: reseller-api@tessaron.example (answers within one business day).</p><nav class="docs-pager"><a href="webhooks.html">← Webhooks</a><span></span></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a><p>Desktop 3D CAD and CAM for manufacturing, engineered in Stuttgart and sold by authorised resellers in 48 countries.</p>
+<p class="small">Tessaron Software GmbH<br>Hafenbogen 18, 70173 Stuttgart, Germany</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cad.html">Tessaron CAD</a></li><li><a href="../products/cam.html">Tessaron CAM</a></li><li><a href="../products/maintenance.html">Tessaron Maintenance and Support</a></li><li><a href="../products/trial.html">Tessaron 30-day trial</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Licensing API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Tessaron Software GmbH. All rights reserved.</span><span>tessaron.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

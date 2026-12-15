@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End customers | Tessaron</title>
+<meta name="description" content="Register, look up and update the companies that own the licences.">
+<meta property="og:title" content="End customers | Tessaron">
+<meta property="og:description" content="Register, look up and update the companies that own the licences.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#c2410c;--accent:#38bdf8;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#9a3412;--font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/cam.html">Tessaron 2026.2 is here: 5-axis simultaneous machining and 40% faster assemblies <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Tessaron home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Tessaron Licensing API for Resellers</a></p><h1>End customers</h1><p class="lead-dark">Register, look up and update the companies that own the licences.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Licensing API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html">Catalog and pricing</a><a href="customers.html" class="active">End customers</a><a href="orders.html">Orders and licence delivery</a><a href="upgrades-trials.html">Upgrades and trials</a><a href="maintenance.html">Maintenance plans</a><a href="licences.html">Licences and activations</a><a href="validation.html">Order validation and rules</a><a href="webhooks.html">Webhooks</a><a href="invoices.html">Invoices</a><a class="docs-md" href="tessaron-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Every licence is registered to an end customer. Create the customer before the first order or trial; the company, country, administrator email and industry are required for licence registration and export-control screening. Store your own account ID in <code>external_ref</code> (unique per reseller) to find the customer again.</p>
+<div class="callout">Customers cannot be deleted: licences are perpetual and stay registered to their owner. To remove personal data of a contact, update the customer with a new administrator, or ask partner support for erasure under GDPR.</div>
+<div class="endpoint" id="post-customers">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/customers</code></div>
+<h4>Create a customer</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>external_ref</td><td>string</td><td>yes</td><td>Your account ID, unique per reseller</td></tr><tr><td>company_name</td><td>string</td><td>yes</td><td>Legal name of the licence owner</td></tr><tr><td>country</td><td>string</td><td>yes</td><td>ISO 3166-1 alpha-2</td></tr><tr><td>admin_email</td><td>string</td><td>yes</td><td>Licence administrator; receives keys and activation notices</td></tr><tr><td>industry</td><td>string</td><td>yes</td><td><code>automotive</code>, <code>aerospace</code>, <code>industrial_machinery</code>, <code>tooling_and_moulds</code>, <code>medical_devices</code>, <code>consumer_products</code>, <code>education</code> or <code>other</code></td></tr><tr><td>admin_name</td><td>string</td><td>no</td><td>Administrator&#x27;s full name</td></tr><tr><td>address</td><td>object</td><td>no</td><td><code>line1</code>, <code>city</code>, <code>postal_code</code>, <code>country</code></td></tr><tr><td>vat_id</td><td>string</td><td>no</td><td>EU VAT number</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;external_ref&quot;: &quot;ACC-3000&quot;,
+  &quot;company_name&quot;: &quot;Kellerman Tooling GmbH&quot;,
+  &quot;country&quot;: &quot;DE&quot;,
+  &quot;admin_email&quot;: &quot;it@kellerman-tooling.example&quot;,
+  &quot;admin_name&quot;: &quot;Jana Kellerman&quot;,
+  &quot;industry&quot;: &quot;tooling_and_moulds&quot;,
+  &quot;address&quot;: {
+    &quot;line1&quot;: &quot;Industriestrasse 12&quot;,
+    &quot;city&quot;: &quot;Esslingen&quot;,
+    &quot;postal_code&quot;: &quot;73730&quot;,
+    &quot;country&quot;: &quot;DE&quot;
+  }
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;cus_8HD2LQ&quot;,
+  &quot;external_ref&quot;: &quot;ACC-3000&quot;,
+  &quot;company_name&quot;: &quot;Kellerman Tooling GmbH&quot;,
+  &quot;country&quot;: &quot;DE&quot;,
+  &quot;industry&quot;: &quot;tooling_and_moulds&quot;,
+  &quot;screening&quot;: &quot;cleared&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;created_at&quot;: &quot;2026-11-02T09:14:00Z&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>external_ref_exists</td><td>A customer with this <code>external_ref</code> exists; its <code>id</code> is returned in the error</td></tr><tr><td>422</td><td>export_restricted</td><td>The country or company cannot be licensed under export-control rules</td></tr><tr><td>422</td><td>outside_territory</td><td>The country is outside the reseller&#x27;s territories</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="get-customers">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/customers</code></div>
+<h4>Find customers</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>external_ref</td><td>query</td><td>string</td><td>no</td><td>Your account ID</td></tr><tr><td>company_name</td><td>query</td><td>string</td><td>no</td><td>Starts with</td></tr><tr><td>admin_email</td><td>query</td><td>string</td><td>no</td><td>Administrator email</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;cus_8HD2LQ&quot;,
+      &quot;external_ref&quot;: &quot;ACC-3000&quot;,
+      &quot;company_name&quot;: &quot;Kellerman Tooling GmbH&quot;,
+      &quot;country&quot;: &quot;DE&quot;,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="get-customers-id">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/customers/{id}</code></div>
+<h4>Get a customer</h4>
+<p>Returns the customer with the count of licences, seats and active maintenance plans.</p>
+</div>
+<div class="endpoint" id="patch-customers-id">
+<div class="endpoint-head"><span class="method method-patch">PATCH</span><code class="path">/customers/{id}</code></div>
+<h4>Update a customer</h4>
+<p>Updates the administrator, address, VAT number or industry. <code>country</code> can be changed only by partner support, because it triggers a new export screening.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>admin_email</td><td>string</td><td>no</td><td>New licence administrator</td></tr><tr><td>admin_name</td><td>string</td><td>no</td><td>Administrator&#x27;s name</td></tr><tr><td>industry</td><td>string</td><td>no</td><td>Industry code</td></tr><tr><td>address</td><td>object</td><td>no</td><td>Postal address</td></tr><tr><td>vat_id</td><td>string</td><td>no</td><td>EU VAT number</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;admin_email&quot;: &quot;cad-admin@kellerman-tooling.example&quot;
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;cus_8HD2LQ&quot;,
+  &quot;admin_email&quot;: &quot;cad-admin@kellerman-tooling.example&quot;,
+  &quot;status&quot;: &quot;active&quot;
+}</code></pre>
+</div><nav class="docs-pager"><a href="catalog.html">← Catalog and pricing</a><a href="orders.html">Orders and licence delivery →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a><p>Desktop 3D CAD and CAM for manufacturing, engineered in Stuttgart and sold by authorised resellers in 48 countries.</p>
+<p class="small">Tessaron Software GmbH<br>Hafenbogen 18, 70173 Stuttgart, Germany</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cad.html">Tessaron CAD</a></li><li><a href="../products/cam.html">Tessaron CAM</a></li><li><a href="../products/maintenance.html">Tessaron Maintenance and Support</a></li><li><a href="../products/trial.html">Tessaron 30-day trial</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Licensing API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Tessaron Software GmbH. All rights reserved.</span><span>tessaron.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

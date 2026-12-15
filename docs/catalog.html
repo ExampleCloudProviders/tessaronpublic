@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog and pricing | Tessaron</title>
+<meta name="description" content="Products, perpetual and maintenance prices, partner cost and MSRP.">
+<meta property="og:title" content="Catalog and pricing | Tessaron">
+<meta property="og:description" content="Products, perpetual and maintenance prices, partner cost and MSRP.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#c2410c;--accent:#38bdf8;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#9a3412;--font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/cam.html">Tessaron 2026.2 is here: 5-axis simultaneous machining and 40% faster assemblies <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Tessaron home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Tessaron Licensing API for Resellers</a></p><h1>Catalog and pricing</h1><p class="lead-dark">Products, perpetual and maintenance prices, partner cost and MSRP.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Licensing API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html" class="active">Catalog and pricing</a><a href="customers.html">End customers</a><a href="orders.html">Orders and licence delivery</a><a href="upgrades-trials.html">Upgrades and trials</a><a href="maintenance.html">Maintenance plans</a><a href="licences.html">Licences and activations</a><a href="validation.html">Order validation and rules</a><a href="webhooks.html">Webhooks</a><a href="invoices.html">Invoices</a><a class="docs-md" href="tessaron-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The catalog lists every product you can sell, with its charging type, the perpetual licence price and the matching maintenance product, your partner cost next to the MSRP, and the rules that apply. Prices change at most twice a year, on 1 January and 1 July, and are announced 45 days ahead through <code>GET /catalog/price-changes</code>.</p>
+<div class="endpoint" id="get-catalog-products">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/catalog/products</code></div>
+<h4>List products</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>type</td><td>query</td><td>string</td><td>no</td><td><code>licence</code>, <code>addon</code>, <code>upgrade</code>, <code>maintenance</code> or <code>trial</code></td></tr><tr><td>currency</td><td>query</td><td>string</td><td>no</td><td><code>EUR</code>, <code>USD</code>, <code>GBP</code> or <code>CHF</code>; default is the reseller currency</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;sku&quot;: &quot;TS-CAD-PRO&quot;,
+      &quot;name&quot;: &quot;Tessaron CAD Professional&quot;,
+      &quot;type&quot;: &quot;licence&quot;,
+      &quot;charge&quot;: &quot;one_time&quot;,
+      &quot;licence_model&quot;: &quot;perpetual&quot;,
+      &quot;unit&quot;: &quot;seat&quot;,
+      &quot;currency&quot;: &quot;EUR&quot;,
+      &quot;msrp&quot;: 6450.0,
+      &quot;partner_cost&quot;: 4515.0,
+      &quot;maintenance&quot;: {
+        &quot;sku&quot;: &quot;TS-MNT-PRO&quot;,
+        &quot;term&quot;: &quot;P1Y&quot;,
+        &quot;unit&quot;: &quot;licence&quot;,
+        &quot;msrp&quot;: 1290.0,
+        &quot;partner_cost&quot;: 903.0
+      },
+      &quot;delivery&quot;: &quot;esd&quot;,
+      &quot;min_quantity&quot;: 1,
+      &quot;max_quantity_without_approval&quot;: 50,
+      &quot;upgrade_from&quot;: [
+        &quot;TS-CAD-STD&quot;
+      ],
+      &quot;compatible_addons&quot;: [
+        &quot;TS-CAM&quot;
+      ],
+      &quot;current_version&quot;: &quot;2026.2&quot;,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="get-catalog-products-sku">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/catalog/products/{sku}</code></div>
+<h4>Get a product</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>sku</td><td>path</td><td>string</td><td>yes</td><td>Product code, for example <code>TS-CAM</code></td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;sku&quot;: &quot;TS-CAM&quot;,
+  &quot;name&quot;: &quot;Tessaron CAM&quot;,
+  &quot;type&quot;: &quot;addon&quot;,
+  &quot;charge&quot;: &quot;one_time&quot;,
+  &quot;licence_model&quot;: &quot;perpetual&quot;,
+  &quot;unit&quot;: &quot;seat&quot;,
+  &quot;requires&quot;: [
+    &quot;TS-CAD-PRO&quot;
+  ],
+  &quot;quantity_rule&quot;: &quot;at_most_cad_pro_seats&quot;,
+  &quot;currency&quot;: &quot;EUR&quot;,
+  &quot;msrp&quot;: 4200.0,
+  &quot;partner_cost&quot;: 2940.0,
+  &quot;maintenance&quot;: {
+    &quot;sku&quot;: &quot;TS-MNT-CAM&quot;,
+    &quot;term&quot;: &quot;P1Y&quot;,
+    &quot;msrp&quot;: 840.0,
+    &quot;partner_cost&quot;: 588.0
+  }
+}</code></pre>
+</div>
+<div class="endpoint" id="get-catalog-price-changes">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/catalog/price-changes</code></div>
+<h4>List announced price changes</h4>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;sku&quot;: &quot;TS-MNT-PRO&quot;,
+      &quot;currency&quot;: &quot;EUR&quot;,
+      &quot;effective_from&quot;: &quot;2027-01-01&quot;,
+      &quot;msrp&quot;: {
+        &quot;from&quot;: 1290.0,
+        &quot;to&quot;: 1340.0
+      },
+      &quot;partner_cost&quot;: {
+        &quot;from&quot;: 903.0,
+        &quot;to&quot;: 938.0
+      }
+    }
+  ]
+}</code></pre>
+</div>
+<div class="table-wrap"><table><thead><tr><th>SKU</th><th>Type</th><th>Charge</th><th>MSRP (EUR)</th><th>Partner cost, Gold tier (EUR)</th></tr></thead><tbody><tr><td><code>TS-CAD-STD</code></td><td>licence</td><td>One-time, perpetual, per seat</td><td>3,950.00</td><td>2,765.00</td></tr><tr><td><code>TS-CAD-PRO</code></td><td>licence</td><td>One-time, perpetual, per seat</td><td>6,450.00</td><td>4,515.00</td></tr><tr><td><code>TS-CAM</code></td><td>addon</td><td>One-time, perpetual, per seat</td><td>4,200.00</td><td>2,940.00</td></tr><tr><td><code>TS-UPG-STD-PRO</code></td><td>upgrade</td><td>One-time, per seat</td><td>2,500.00</td><td>1,750.00</td></tr><tr><td><code>TS-MNT-STD</code></td><td>maintenance</td><td>Annual, per licence</td><td>790.00</td><td>553.00</td></tr><tr><td><code>TS-MNT-PRO</code></td><td>maintenance</td><td>Annual, per licence</td><td>1,290.00</td><td>903.00</td></tr><tr><td><code>TS-MNT-CAM</code></td><td>maintenance</td><td>Annual, per licence</td><td>840.00</td><td>588.00</td></tr><tr><td><code>TS-TRIAL</code></td><td>trial</td><td>Free, 30 days</td><td>0.00</td><td>0.00</td></tr></tbody></table></div><nav class="docs-pager"><a href="authentication.html">← Authentication</a><a href="customers.html">End customers →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a><p>Desktop 3D CAD and CAM for manufacturing, engineered in Stuttgart and sold by authorised resellers in 48 countries.</p>
+<p class="small">Tessaron Software GmbH<br>Hafenbogen 18, 70173 Stuttgart, Germany</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cad.html">Tessaron CAD</a></li><li><a href="../products/cam.html">Tessaron CAM</a></li><li><a href="../products/maintenance.html">Tessaron Maintenance and Support</a></li><li><a href="../products/trial.html">Tessaron 30-day trial</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Licensing API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Tessaron Software GmbH. All rights reserved.</span><span>tessaron.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
