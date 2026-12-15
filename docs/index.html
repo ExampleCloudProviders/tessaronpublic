@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessaron Licensing API for Resellers | Tessaron</title>
+<meta name="description" content="REST API for authorised resellers to automate Tessaron licensing: catalog and prices, end customers, orders with licence keys, returns, upgrades, trials, maintenance plans, licence activations and webhooks.">
+<meta property="og:title" content="Tessaron Licensing API for Resellers | Tessaron">
+<meta property="og:description" content="REST API for authorised resellers to automate Tessaron licensing: catalog and prices, end customers, orders with licence keys, returns, upgrades, trials, maintenance plans, licence activations and webhooks.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#ea580c;--primary-dark:#c2410c;--accent:#38bdf8;--ink:#1c1917;--hero-from:#1c1917;--hero-to:#9a3412;--font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/cam.html">Tessaron 2026.2 is here: 5-axis simultaneous machining and 40% faster assemblies <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Tessaron home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow">Licensing API reference</p><h1>Tessaron Licensing API for Resellers</h1>
+<p class="lead-dark">REST API for authorised resellers to automate Tessaron licensing: catalog and prices, end customers, orders with licence keys, returns, upgrades, trials, maintenance plans, licence activations and webhooks.</p><p class="muted">Version 3.2 · Updated 18 November 2026</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Licensing API reference</p><a href="index.html" class="active">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html">Catalog and pricing</a><a href="customers.html">End customers</a><a href="orders.html">Orders and licence delivery</a><a href="upgrades-trials.html">Upgrades and trials</a><a href="maintenance.html">Maintenance plans</a><a href="licences.html">Licences and activations</a><a href="validation.html">Order validation and rules</a><a href="webhooks.html">Webhooks</a><a href="invoices.html">Invoices</a><a class="docs-md" href="tessaron-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The Licensing API lets an authorised reseller sell and deliver Tessaron from its own storefront or ERP: read the catalog with partner cost and MSRP, register end customers, validate and place orders, receive licence keys and download links, return orders, upgrade editions, run trials and convert them, manage maintenance plans and renewals, and look after activations.</p>
+<p>Tessaron charges are one-time perpetual licence fees per seat and annual maintenance fees per licence. There are no usage charges. Every charge created through the API appears on the reseller&#x27;s invoice for the order or the maintenance term (see Invoices).</p>
+<p>All endpoints are JSON over HTTPS, authenticated with an OAuth 2.0 access token.</p>
+<div class="table-wrap"><table><thead><tr><th>Environment</th><th>Base URL</th></tr></thead><tbody><tr><td>Production</td><td><code>https://api.tessaron.example/reseller/v3</code></td></tr><tr><td>Sandbox</td><td><code>https://sandbox-api.tessaron.example/reseller/v3</code></td></tr></tbody></table></div><h2>Contents</h2><div class="doc-links"><a class="doc-link" href="getting-started.html"><strong>Getting started</strong><span>Environments, conventions, pagination, idempotency and errors.</span></a><a class="doc-link" href="authentication.html"><strong>Authentication</strong><span>OAuth 2.0 client credentials, scopes and credential check.</span></a><a class="doc-link" href="catalog.html"><strong>Catalog and pricing</strong><span>Products, perpetual and maintenance prices, partner cost and MSRP.</span></a><a class="doc-link" href="customers.html"><strong>End customers</strong><span>Register, look up and update the companies that own the licences.</span></a><a class="doc-link" href="orders.html"><strong>Orders and licence delivery</strong><span>Place orders, receive licence keys and downloads, add seats and return orders.</span></a><a class="doc-link" href="upgrades-trials.html"><strong>Upgrades and trials</strong><span>Upgrade Standard to Professional, create 30-day trials and convert them to paid licences.</span></a><a class="doc-link" href="maintenance.html"><strong>Maintenance plans</strong><span>Create, renew and change annual maintenance per licence; cancel auto-renewal.</span></a><a class="doc-link" href="licences.html"><strong>Licences and activations</strong><span>List a customer&#x27;s licences and activation status, deactivate machines and transfer seats.</span></a><a class="doc-link" href="validation.html"><strong>Order validation and rules</strong><span>Dry-run an order before placing it, and the commercial rules the API enforces.</span></a><a class="doc-link" href="webhooks.html"><strong>Webhooks</strong><span>Order, licence, trial and maintenance events pushed to your endpoint.</span></a><a class="doc-link" href="invoices.html"><strong>Invoices</strong><span>One-time licence invoices, annual maintenance invoices and credit notes.</span></a></div></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="var(--primary)"/><polygon points="16,2 29,9 16,16 3,9" fill="var(--accent)"/></svg><span class="wordmark">Tessaron</span></a><p>Desktop 3D CAD and CAM for manufacturing, engineered in Stuttgart and sold by authorised resellers in 48 countries.</p>
+<p class="small">Tessaron Software GmbH<br>Hafenbogen 18, 70173 Stuttgart, Germany</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/cad.html">Tessaron CAD</a></li><li><a href="../products/cam.html">Tessaron CAM</a></li><li><a href="../products/maintenance.html">Tessaron Maintenance and Support</a></li><li><a href="../products/trial.html">Tessaron 30-day trial</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Licensing API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Tessaron Software GmbH. All rights reserved.</span><span>tessaron.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
